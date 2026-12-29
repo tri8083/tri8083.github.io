@@ -201,6 +201,24 @@ p { margin: 0; }
 .checks { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; gap: 12px; }
 .checks li { position: relative; padding-left: 28px; color: #c9cedd; font-size: 15px; }
 .checks li::before { content: '✓'; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: rgba(52,211,153,.15); color: var(--c); }
+.exp-col { display: grid; gap: 16px; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.tl-item { padding: 26px 28px; }
+.tl-item .exp-top { margin-bottom: 18px; }
+.tl-item h3 { font-size: 22px; }
+.tl-tag { font-size: 13px; margin-top: 4px; }
+.tl-roles { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid rgba(139,108,255,.3); display: grid; gap: 16px; }
+.tl-roles li { position: relative; }
+.tl-roles li::before { content: ''; position: absolute; left: -28px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #4b4f66; box-shadow: 0 0 0 4px #0d0f17; }
+.tl-roles li.now::before { background: var(--c); }
+.tl-roles b { display: block; font: 600 17px var(--head); }
+.tl-roles em { font: 500 11px var(--mono); font-style: normal; color: #6ee7b7; background: rgba(52,211,153,.12); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+.tl-roles span { font: 12.5px var(--mono); color: var(--muted); }
+.award { display: flex; align-items: center; gap: 18px; padding: 22px 26px; border-color: rgba(251,191,36,.35); background: linear-gradient(120deg, rgba(251,191,36,.12), rgba(255,255,255,.02)); }
+.award-icon { width: 54px; height: 54px; flex: none; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: rgba(251,191,36,.15); }
+.award small { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #fbbf24; }
+.award h3 { font-size: 20px; margin: 2px 0; }
+.award p { font-size: 14px; }
 .services { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .service { padding: 22px; }
 .service:hover { transform: translateY(-4px); }

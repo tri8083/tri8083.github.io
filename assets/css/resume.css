@@ -68,6 +68,15 @@ button, select { font: inherit; }
 .proj p { font-size: 12.5px; }
 .modern .strengths span { font-size: 12px; padding: 4px 11px; border-radius: 999px; background: #eef9fc; color: #0b6f86; font-weight: 500; }
 
+.jobs { display: grid; gap: 12px; }
+.jrole { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; margin-top: 3px; font-weight: 500; }
+.jrole small { color: var(--muted); font-size: 12px; font-weight: 400; }
+.modern .award { padding: 10px 12px; border-radius: 12px; background: #fff8e6; border: 1px solid #f5dc9a; }
+.modern .award b { display: block; color: #92400e; }
+.modern .award span { font-size: 12px; color: #7c5a2a; }
+.ats .award span::before { content: ', '; }
+.ats .jobs { gap: 8px; }
+
 /* ATS */
 .ats { padding: 44px 52px; font-size: 13px; color: #111; }
 .ats .photo, .ats .facts, .ats .avail i { display: none; }
@@ -141,7 +150,11 @@ button, select { font: inherit; }
   .projects { gap: 6px; }
   #highlights li + li { margin-top: 1px; }
   .modern .strengths span { font-size: 10px; padding: 2px 8px; }
-  .ats { padding: 14mm; font-size: 11px; }
-  .ats h4 { font-size: 11px; }
-  .ats section { margin-top: 10px; }
+  .ats { padding: 11mm 13mm; font-size: 10.5px; line-height: 1.4; }
+  .ats h4 { font-size: 10.5px; }
+  .ats h3 { font-size: 11.5px; }
+  .ats section { margin-top: 8px; }
+  .ats h2 { margin-bottom: 5px; font-size: 11px; }
+  .ats .projects, .ats .jobs { gap: 4px; }
+  .ats .group + .group { margin-top: 1px; }
 }

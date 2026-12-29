@@ -15,6 +15,13 @@
       <div class="proj-top"><h3>${esc(p.name)}</h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.domain)}</a></div>
       <p>${esc(p.desc)}</p>
     </article>`).join('');
+  $('#jobs').innerHTML = D.employment.map((c) => `
+    <div class="job">
+      <div class="job-top"><h3>${esc(c.company)}</h3><span class="when">${esc(c.period)}</span></div>
+      ${c.tagline ? `<p class="sub">${esc(c.tagline)}</p>` : ''}
+      ${c.roles.map((r) => `<div class="jrole"><span>${esc(r.title)}</span>${c.roles.length > 1 ? `<small>${esc(r.period)}</small>` : ''}</div>`).join('')}
+    </div>`).join('');
+  $('#awards').innerHTML = D.awards.map((a) => `<div class="award"><b>${esc(a.title)} Award</b><span>${esc(a.by)}</span></div>`).join('');
   $('#strengths').innerHTML = D.services.map((s) => `<span>${esc(s.title)}</span>`).join('');
 
   function render() {
@@ -24,7 +31,6 @@
     document.querySelectorAll('[data-layout]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.layout === layout));
     page.className = `page ${layout}`;
     $('#role').textContent = r.title;
-    $('#jobTitle').textContent = r.title;
     $('#summary').textContent = r.summary;
     $('#highlights').innerHTML = r.highlights.map((h) => `<li>${esc(h)}</li>`).join('');
     $('#skills').innerHTML = r.skills.map((g) => {

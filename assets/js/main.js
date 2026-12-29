@@ -17,6 +17,24 @@
   $('#marquee').innerHTML = marquee + marquee;
 
   $('#focusGrid').innerHTML = D.focus.map((f) => `<div class="card spot focus"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('');
+  $('#timeline').innerHTML = D.employment.map((c, i) => `
+    <li class="card spot tl-item reveal" style="--d:${i * 0.1}s">
+      <div class="exp-top">
+        <div>
+          <h3>${esc(c.company)}</h3>
+          ${c.tagline ? `<p class="muted tl-tag">${esc(c.tagline)}</p>` : ''}
+        </div>
+        <span class="tag">${esc(c.period)}</span>
+      </div>
+      <ul class="tl-roles">
+        ${c.roles.map((r, j) => `<li class="${c.current && j === 0 ? 'now' : ''}"><b>${esc(r.title)}${c.current && j === 0 ? ' <em>Current</em>' : ''}</b><span>${esc(r.period)}</span></li>`).join('')}
+      </ul>
+    </li>`).join('');
+  $('#awards').innerHTML = D.awards.map((a) => `
+    <div class="card award reveal">
+      <span class="award-icon" aria-hidden="true">🏆</span>
+      <div><small>Achievement</small><h3>${esc(a.title)} Award</h3><p class="muted">${esc(a.by)}</p></div>
+    </div>`).join('');
   $('#services').innerHTML = D.services.map((s, i) => `<article class="card spot service reveal" style="--d:${i * 0.06}s"><div class="icon">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
   $('#industryGrid').innerHTML = D.industries.map((s, i) => `<article class="card spot industry reveal" style="--d:${i * 0.08}s"><span class="emoji">${s.icon}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
 
@@ -271,6 +289,8 @@
   const intents = [
     [/\b(contact|email|mail|phone|call|hire|whatsapp|reach|number)\b/, () => contact],
     [/\b(resume|cv)\b/, () => 'You can view and save his resume <a href="resume.html">here</a>.'],
+    [/\b(award|awards|achievement|achievements|silent hero)\b/, () => D.awards.map((a) => `He received the ${esc(a.title)} award at ${esc(a.by)}.`).join(' ')],
+    [/\b(experience|years|exp|company|companies|employment|employer|career|softweaver|technaitra|where (does|did|has) (he|tridev) work(ed)?)\b/, () => 'Tridev has 5+ years of experience across 30+ projects. ' + D.employment.map((c) => `${esc(c.company)}: ` + c.roles.map((r) => `${esc(r.title)} (${esc(r.period)})`).join(', ')).join('. ') + '.'],
     [/\b(location|where|based|city|address)\b/, () => 'He is based in Lakhisarai, Bihar, India.'],
     [/\b(available|availability|remote|onsite|job|freelance|open to work)\b/, () => 'Tridev is open to both remote and onsite work. ' + contact],
     [/\b(project|projects|portfolio|built)\b/, () => 'Featured live projects: ' + D.projects.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join(', ') + '. He has worked on 30+ projects in total.'],
@@ -278,7 +298,6 @@
     [/\b(server|hosting|vps|aws|cloud|cloudflare|cdn|cpanel|deploy|devops|hetzner|oracle|hostinger|godaddy|namecheap|cloudways|dns|backblaze|b2|storage|s3|r2)\b/, () => `Server & hosting: ${group('Server & Hosting')}. Cloud & CDN: ${group('Cloud & CDN')}.`],
     [/\b(database|db|sql|mysql|postgres|postgresql|mongo|mongodb)\b/, () => `Databases he works with: ${group('Database')}.`],
     [/\b(ai|openai|claude|cursor|deepseek|chatgpt)\b/, () => `He uses ${group('AI Tools')} and other AI tools in his development workflow.`],
-    [/\b(experience|years|exp)\b/, () => 'Tridev has 5+ years of experience across 30+ projects.'],
     [/\b(bug|fix|optimi[sz]e|optimization|performance|security|service|services)\b/, () => 'His services include ' + D.services.map((s) => s.title.toLowerCase()).join(', ') + '.'],
     [/\b(skill|skills|stack|tech|technology|technologies|laravel|php|react|next|node|backend|frontend|tailwind|css)\b/, () => `Backend: ${group('Backend')}. Frontend: ${group('Frontend')}. Database: ${group('Database')}.`],
     [/\b(who|about|tridev|introduce)\b/, () => 'Tridev Kumar is a Senior Full Stack Developer from Lakhisarai, Bihar, with 5+ years of experience and 30+ projects.'],
