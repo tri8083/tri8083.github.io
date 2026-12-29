@@ -27,14 +27,23 @@
         <span class="tag">${esc(c.period)}</span>
       </div>
       <ul class="tl-roles">
-        ${c.roles.map((r, j) => `<li class="${c.current && j === 0 ? 'now' : ''}"><b>${esc(r.title)}${c.current && j === 0 ? ' <em>Current</em>' : ''}</b><span>${esc(r.period)}</span></li>`).join('')}
+        ${c.roles.map((r, j) => `<li class="${c.current && j === 0 ? 'now' : ''}"><b>${esc(r.title)}${c.current && j === 0 ? ' <em>Current</em>' : ''}</b>${c.roles.length > 1 ? `<span>${esc(r.period)}</span>` : ''}</li>`).join('')}
       </ul>
     </li>`).join('');
   $('#awards').innerHTML = D.awards.map((a) => `
     <div class="card award reveal">
-      <span class="award-icon" aria-hidden="true">🏆</span>
-      <div><small>Achievement</small><h3>${esc(a.title)} Award</h3><p class="muted">${esc(a.by)}</p></div>
+      ${a.photo ? `<button type="button" class="award-photo" data-photo="${esc(a.photo)}" data-caption="${esc(a.title)} Award · ${esc(a.by)}" aria-label="View ${esc(a.title)} award photo"><img src="${esc(a.photo)}" alt="Tridev Kumar receiving the ${esc(a.title)} award" width="868" height="846" loading="lazy" /></button>` : '<span class="award-icon" aria-hidden="true">🏆</span>'}
+      <div><small>🏆 Achievement</small><h3>${esc(a.title)} Award</h3><p class="muted">${esc(a.by)}</p></div>
     </div>`).join('');
+  const lightbox = $('#lightbox');
+  $('#awards').addEventListener('click', (e) => {
+    const b = e.target.closest('.award-photo'); if (!b) return;
+    $('img', lightbox).src = b.dataset.photo;
+    $('img', lightbox).alt = b.dataset.caption;
+    $('p', lightbox).textContent = b.dataset.caption;
+    lightbox.showModal();
+  });
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target.closest('button')) lightbox.close(); });
   $('#services').innerHTML = D.services.map((s, i) => `<article class="card spot service reveal" style="--d:${i * 0.06}s"><div class="icon">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
   $('#industryGrid').innerHTML = D.industries.map((s, i) => `<article class="card spot industry reveal" style="--d:${i * 0.08}s"><span class="emoji">${s.icon}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
 
@@ -285,12 +294,12 @@
   /* Chat assistant */
   const panel = $('#chatPanel'), toggle = $('#chatToggle'), body = $('#chatBody'), hint = $('#chatHint'), input = $('#chatInput');
   const group = (g) => D.skills.find((s) => s.group === g).items.join(', ');
-  const contact = 'You can email <a href="mailto:tridevkumar1115@gmail.com">tridevkumar1115@gmail.com</a> or call <a href="tel:+918083490269">+91 8083490269</a>.';
+  const contact = 'You can email <a href="mailto:tridevkumar1115@gmail.com">tridevkumar1115@gmail.com</a> or call <a href="tel:+918083490269">+91 8083490269</a>. He is also on <a href="https://www.linkedin.com/in/tridev-kumar-9bb7b0201/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://www.upwork.com/freelancers/~01f2b1087c94acd25a" target="_blank" rel="noopener">Upwork</a>.';
   const intents = [
-    [/\b(contact|email|mail|phone|call|hire|whatsapp|reach|number)\b/, () => contact],
+    [/\b(contact|email|mail|phone|call|hire|whatsapp|reach|number|linkedin|upwork)\b/, () => contact],
     [/\b(resume|cv)\b/, () => 'You can view and save his resume <a href="resume.html">here</a>.'],
     [/\b(award|awards|achievement|achievements|silent hero)\b/, () => D.awards.map((a) => `He received the ${esc(a.title)} award at ${esc(a.by)}.`).join(' ')],
-    [/\b(experience|years|exp|company|companies|employment|employer|career|softweaver|technaitra|where (does|did|has) (he|tridev) work(ed)?)\b/, () => 'Tridev has 5+ years of experience across 30+ projects. ' + D.employment.map((c) => `${esc(c.company)}: ` + c.roles.map((r) => `${esc(r.title)} (${esc(r.period)})`).join(', ')).join('. ') + '.'],
+    [/\b(experience|years|exp|company|companies|employment|employer|career|softweaver|technaitra|freelancer|where (does|did|has) (he|tridev) work(ed)?)\b/, () => 'Tridev has 5+ years of experience across 30+ projects. ' + D.employment.map((c) => `${esc(c.company)}: ` + c.roles.map((r) => `${esc(r.title)} (${esc(r.period)})`).join(', ')).join('. ') + '.'],
     [/\b(location|where|based|city|address)\b/, () => 'He is based in Lakhisarai, Bihar, India.'],
     [/\b(available|availability|remote|onsite|job|freelance|open to work)\b/, () => 'Tridev is open to both remote and onsite work. ' + contact],
     [/\b(project|projects|portfolio|built)\b/, () => 'Featured live projects: ' + D.projects.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join(', ') + '. He has worked on 30+ projects in total.'],

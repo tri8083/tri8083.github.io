@@ -20,19 +20,25 @@ window.PORTFOLIO = {
     ['cat role', 'Senior Full Stack Developer'],
     ['cat location', 'Lakhisarai, Bihar, India'],
     ['curl email', 'tridevkumar1115@gmail.com'],
-    ['cat company', 'Softweaver Technologies'],
+    ['cat status', 'Freelancer since Feb 2026'],
     ['neofetch', '5+ yrs exp · 30+ projects'],
     ['systemctl status', '● active — remote & onsite']
   ],
 
   employment: [
     {
-      company: 'Softweaver Technologies',
-      period: 'Feb 2024 – Present',
+      company: 'Freelance',
+      period: 'Feb 2026 – Present',
       current: true,
       roles: [
-        { title: 'Senior Full Stack Developer', period: 'Feb 2026 – Present' },
-        { title: 'Full Stack Developer', period: 'Feb 2024 – Feb 2026' }
+        { title: 'Freelance Senior Full Stack Developer', period: 'Feb 2026 – Present' }
+      ]
+    },
+    {
+      company: 'Softweaver Technologies',
+      period: 'Feb 2024 – Feb 2026',
+      roles: [
+        { title: 'Senior Full Stack Developer', period: 'Feb 2024 – Feb 2026' }
       ]
     },
     {
@@ -40,13 +46,13 @@ window.PORTFOLIO = {
       tagline: 'An eye of technology',
       period: 'Aug 2021 – Jan 2024',
       roles: [
-        { title: 'Laravel Developer', period: 'Aug 2021 – Jan 2024' }
+        { title: 'Full Stack Developer', period: 'Aug 2021 – Jan 2024' }
       ]
     }
   ],
 
   awards: [
-    { title: 'Silent Hero', by: 'Softweaver Technologies' }
+    { title: 'Silent Hero', by: 'Softweaver Technologies', photo: 'assets/img/silent-hero-award.jpg' }
   ],
 
   services: [
@@ -115,14 +121,14 @@ window.PORTFOLIO = {
   ],
 
   faq: [
-    ['Who is Tridev Kumar?', 'Tridev Kumar is a Senior Full Stack Developer from Lakhisarai, Bihar, India, with 5+ years of experience and 30+ projects. He is currently a Senior Full Stack Developer at Softweaver Technologies.'],
-    ['Where has Tridev worked?', 'He is a Senior Full Stack Developer at Softweaver Technologies (Feb 2026 – Present), after working there as a Full Stack Developer (Feb 2024 – Feb 2026). Before that he was a Laravel Developer at Technaitra (Aug 2021 – Jan 2024).'],
+    ['Who is Tridev Kumar?', 'Tridev Kumar is a Senior Full Stack Developer from Lakhisarai, Bihar, India, with 5+ years of experience and 30+ projects. He has been working as a freelancer since February 2026.'],
+    ['Where has Tridev worked?', 'He has been freelancing since Feb 2026. Before that he was a Senior Full Stack Developer at Softweaver Technologies (Feb 2024 – Feb 2026) and a Full Stack Developer at Technaitra (Aug 2021 – Jan 2024).'],
     ['Has Tridev received any awards?', 'Yes. He received the Silent Hero award at Softweaver Technologies.'],
     ['What technologies does Tridev work with?', 'Laravel, Core PHP, React.js, Next.js, Node.js, Express, JavaScript, HTML, CSS and Tailwind CSS, with MySQL, PostgreSQL and MongoDB databases.'],
     ['Does Tridev build mobile apps?', 'Yes. He works on React Native, iOS and Android apps, along with web applications.'],
     ['Can Tridev manage servers and hosting?', 'Yes. He handles VPS, web hosting and shared hosting, and works with AWS, Oracle Cloud, AWS S3, Cloudflare R2 Storage, Bunny CDN, Backblaze B2, Hetzner, cPanel, GoDaddy, Hostinger, Namecheap and Cloudways.'],
     ['Can Tridev fix or improve an existing application?', 'Yes. Across 30+ projects his work includes bug fixing, new feature development, code optimization, performance optimization and security optimization.'],
     ['Is Tridev available for remote or onsite work?', 'Yes. He is open to both remote and onsite opportunities.'],
-    ['How can I contact Tridev?', 'Email tridevkumar1115@gmail.com or call +91 8083490269. You can also use the contact form on this page.']
+    ['How can I contact Tridev?', 'Email tridevkumar1115@gmail.com or call +91 8083490269. You can also use the contact form on this page, or connect on LinkedIn or Upwork.']
   ]
 };
