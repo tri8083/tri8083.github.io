@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Tridev Kumar</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #07080d; font: 14px/1.6 Inter, system-ui, sans-serif; color: #1f2330; }
+    .bar { max-width: 820px; margin: 24px auto 0; padding: 0 16px; display: flex; justify-content: space-between; gap: 12px; }
+    .bar a, .bar button { padding: 10px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: #fff; font: 600 14px Inter, sans-serif; text-decoration: none; cursor: pointer; }
+    .bar button { background: linear-gradient(120deg, #a78bfa, #22d3ee); border: 0; }
+    .page { max-width: 820px; margin: 20px auto 40px; background: #fff; padding: 48px; border-radius: 16px; }
+    h1 { margin: 0; font: 700 34px 'Space Grotesk', sans-serif; }
+    .role { margin: 4px 0 10px; color: #6d4aff; font-weight: 600; font-size: 16px; }
+    .meta { color: #555c6e; }
+    .meta a { color: inherit; }
+    h2 { font: 700 15px 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #6d4aff; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #ece8ff; }
+    h3 { margin: 12px 0 2px; font-size: 15px; }
+    p { margin: 0 0 6px; }
+    ul { margin: 6px 0; padding-left: 20px; }
+    a { color: #4c35c9; }
+    @media (max-width: 600px) { .page { padding: 24px; margin: 16px 10px; } }
+    @media print {
+      body { background: #fff; }
+      .bar { display: none; }
+      .page { margin: 0; padding: 0; max-width: none; border-radius: 0; }
+      @page { margin: 16mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html">← Back to portfolio</a>
+    <button onclick="window.print()">Download PDF</button>
+  </div>
+  <main class="page">
+    <h1>Tridev Kumar</h1>
+    <p class="role">Senior Full Stack Developer</p>
+    <p class="meta">
+      <a href="mailto:tridevkumar1115@gmail.com">tridevkumar1115@gmail.com</a> ·
+      <a href="tel:+918083490269">+91 8083490269</a> ·
+      Lakhisarai, Bihar, India · Remote &amp; Onsite
+    </p>
+
+    <h2>Summary</h2>
+    <p>Senior Full Stack Developer with 5+ years of experience across 30+ projects. Builds web applications with Laravel, Core PHP, React, Next.js and Node.js, and manages the servers and hosting they run on. Experienced in bug fixing, new feature development, and code, performance and security optimization.</p>
+
+    <h2>Experience</h2>
+    <h3>Senior Full Stack Developer · 5+ years</h3>
+    <ul id="exp"></ul>
+
+    <h2>Skills</h2>
+    <div id="skills"></div>
+
+    <h2>Featured Live Projects</h2>
+    <div id="projects"></div>
+  </main>
+  <script src="assets/js/data.js"></script>
+  <script>
+    const D = window.PORTFOLIO;
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    document.getElementById('exp').innerHTML = D.services.map((s) => `<li><b>${esc(s.title)}:</b> ${esc(s.text)}</li>`).join('');
+    document.getElementById('skills').innerHTML = D.skills.map((g) => `<p><b>${esc(g.group)}:</b> ${esc(g.items.join(', '))}</p>`).join('');
+    document.getElementById('projects').innerHTML = D.projects.map((p) => `<h3>${esc(p.name)} — <a href="${esc(p.url)}">${esc(p.domain)}</a></h3><p>${esc(p.desc)}</p>`).join('');
+  </script>
+</body>
+</html>

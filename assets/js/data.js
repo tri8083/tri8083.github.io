@@ -1,0 +1,101 @@
+// Edit portfolio content here.
+window.PORTFOLIO = {
+  roles: [
+    'Senior Full Stack Developer',
+    'Laravel & PHP Developer',
+    'React & Next.js Developer',
+    'Node.js Developer',
+    'Server & Hosting Manager'
+  ],
+
+  focus: [
+    { title: 'Backend', text: 'Laravel, Core PHP, Node.js, Express' },
+    { title: 'Frontend', text: 'React, Next.js, JavaScript, Tailwind CSS' },
+    { title: 'Mobile Apps', text: 'React Native, iOS, Android' },
+    { title: 'Infrastructure', text: 'VPS, AWS, Oracle Cloud, Cloudflare R2, Hetzner' }
+  ],
+
+  terminal: [
+    ['whoami', 'Tridev Kumar'],
+    ['cat role', 'Senior Full Stack Developer'],
+    ['cat location', 'Lakhisarai, Bihar, India'],
+    ['curl email', 'tridevkumar1115@gmail.com'],
+    ['neofetch', '5+ yrs exp · 30+ projects'],
+    ['systemctl status', '● active — remote & onsite']
+  ],
+
+  services: [
+    { icon: '✦', title: 'New Feature Development', text: 'Adding new functionality to web applications from idea to release.' },
+    { icon: '⚑', title: 'Bug Fixing', text: 'Tracking down and resolving issues in existing codebases.' },
+    { icon: '⚡', title: 'Performance Optimization', text: 'Making applications faster and more responsive.' },
+    { icon: '</>', title: 'Code Optimization', text: 'Cleaning up and improving code so it is easier to maintain.' },
+    { icon: '◈', title: 'Security Optimization', text: 'Strengthening applications against common security risks.' },
+    { icon: '▤', title: 'Server Management', text: 'Setting up and managing VPS, web hosting and shared hosting.' }
+  ],
+
+  skills: [
+    { group: 'Backend', items: ['Laravel', 'Core PHP', 'Node.js', 'Express'] },
+    { group: 'Frontend', items: ['React.js', 'Next.js', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'] },
+    { group: 'Database', items: ['MySQL', 'PostgreSQL', 'MongoDB'] },
+    { group: 'Mobile & Apps', items: ['React Native', 'iOS', 'Android', 'Web Applications'] },
+    { group: 'Server & Hosting', items: ['VPS', 'Web Hosting', 'Shared Hosting', 'cPanel', 'GoDaddy', 'Hostinger', 'Hetzner', 'Oracle Cloud', 'AWS', 'Namecheap', 'Cloudways'] },
+    { group: 'Cloud & CDN', items: ['AWS S3', 'Cloudflare R2 Storage', 'Bunny CDN', 'Backblaze B2'] },
+    { group: 'AI Tools', items: ['OpenAI', 'Claude', 'Cursor', 'DeepSeek'] }
+  ],
+
+  projects: [
+    {
+      name: 'SoChaseMe',
+      domain: 'sochaseme.com',
+      url: 'https://sochaseme.com',
+      category: 'Sports & Community',
+      color: ['#22c55e', '#0ea5e9'],
+      desc: 'A sports community platform where fans make predictions, vote on live matchups, compete on leaderboards and discover sports communities.',
+      tags: ['Sports Predictions', 'Live Polls', 'Leaderboards', 'Community']
+    },
+    {
+      name: 'Sting Meet',
+      domain: 'stingmeet.com',
+      url: 'https://stingmeet.com',
+      category: 'Social & Dating',
+      color: ['#f43f5e', '#a855f7'],
+      desc: 'A dating platform built around matching and conversation, with profile discovery, chat and in-app video dates.',
+      tags: ['Matching', 'Chat', 'Video Dates', 'Location Discovery']
+    },
+    {
+      name: 'Baddie.nl',
+      domain: 'baddie.nl',
+      url: 'https://baddie.nl',
+      category: 'Gaming',
+      color: ['#d946ef', '#7c3aed'],
+      desc: 'A Dutch browser-based lifestyle game where players sign up and build their in-game life.',
+      tags: ['Browser Game', 'User Accounts', 'Dutch Market']
+    },
+    {
+      name: 'Water Efficient Gardens',
+      domain: 'waterefficientgardens.com',
+      url: 'https://waterefficientgardens.com',
+      category: 'Business & Services',
+      color: ['#14b8a6', '#84cc16'],
+      desc: 'A service website offering custom native garden plans designed around water-efficient and fire-smart landscaping.',
+      tags: ['Service Website', 'Garden Design', 'Sustainability']
+    }
+  ],
+
+  industries: [
+    { icon: '🏆', title: 'Sports & Community', text: 'SoChaseMe: sports predictions, polls and leaderboards.' },
+    { icon: '💬', title: 'Social & Dating', text: 'Sting Meet: matching, chat and video dates.' },
+    { icon: '🎮', title: 'Online Gaming', text: 'Baddie.nl: a browser-based lifestyle game.' },
+    { icon: '🌿', title: 'Home & Environment', text: 'Water Efficient Gardens: custom native garden planning.' }
+  ],
+
+  faq: [
+    ['Who is Tridev Kumar?', 'Tridev Kumar is a Senior Full Stack Developer from Lakhisarai, Bihar, India, with 5+ years of experience and 30+ projects.'],
+    ['What technologies does Tridev work with?', 'Laravel, Core PHP, React.js, Next.js, Node.js, Express, JavaScript, HTML, CSS and Tailwind CSS, with MySQL, PostgreSQL and MongoDB databases.'],
+    ['Does Tridev build mobile apps?', 'Yes. He works on React Native, iOS and Android apps, along with web applications.'],
+    ['Can Tridev manage servers and hosting?', 'Yes. He handles VPS, web hosting and shared hosting, and works with AWS, Oracle Cloud, AWS S3, Cloudflare R2 Storage, Bunny CDN, Backblaze B2, Hetzner, cPanel, GoDaddy, Hostinger, Namecheap and Cloudways.'],
+    ['Can Tridev fix or improve an existing application?', 'Yes. Across 30+ projects his work includes bug fixing, new feature development, code optimization, performance optimization and security optimization.'],
+    ['Is Tridev available for remote or onsite work?', 'Yes. He is open to both remote and onsite opportunities.'],
+    ['How can I contact Tridev?', 'Email tridevkumar1115@gmail.com or call +91 8083490269. You can also use the contact form on this page.']
+  ]
+};
