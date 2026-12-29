@@ -94,6 +94,24 @@ window.PORTFOLIO = {
       tags: ['Matching', 'Chat', 'Video Dates', 'Location Discovery']
     },
     {
+      name: 'PrimeDate24',
+      domain: 'primedate24.com',
+      url: 'https://primedate24.com',
+      category: 'Social & Dating',
+      color: ['#e11d48', '#fb7185'],
+      desc: 'A multilingual dating site with a matching algorithm, profiles, photos and chat so people can connect and meet.',
+      tags: ['Matching', 'Chat', 'Profiles', 'Multilingual']
+    },
+    {
+      name: 'Adventist Dating',
+      domain: 'adventistdating.com',
+      url: 'https://adventistdating.com',
+      category: 'Social & Dating',
+      color: ['#0ea5e9', '#6366f1'],
+      desc: 'A faith-based dating community for Seventh-day Adventist singles to create profiles, search by age and location, and connect worldwide.',
+      tags: ['Faith Dating', 'Profiles', 'Search', 'Community']
+    },
+    {
       name: 'Baddie.nl',
       domain: 'baddie.nl',
       url: 'https://baddie.nl',
@@ -115,7 +133,7 @@ window.PORTFOLIO = {
 
   industries: [
     { icon: '🏆', title: 'Sports & Community', text: 'SoChaseMe: sports predictions, polls and leaderboards.' },
-    { icon: '💬', title: 'Social & Dating', text: 'Sting Meet: matching, chat and video dates.' },
+    { icon: '💬', title: 'Social & Dating', text: 'Sting Meet, PrimeDate24 and Adventist Dating: matching, chat and community dating platforms.' },
     { icon: '🎮', title: 'Online Gaming', text: 'Baddie.nl: a browser-based lifestyle game.' },
     { icon: '🌿', title: 'Home & Environment', text: 'Water Efficient Gardens: custom native garden planning.' }
   ],

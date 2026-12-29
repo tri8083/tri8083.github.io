@@ -1,12 +1,13 @@
 :root { --ink: #1d2130; --muted: #5b6275; --acc: #6d4aff; --acc2: #0ea5c6; --line: #e7e9f2; --soft: #f5f6fb; }
 * { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(circle at 20% 0%, #1d1840, #07080d 55%) fixed, #07080d; color: var(--ink); font: 13.5px/1.6 Inter, system-ui, sans-serif; }
+html { font-size: clamp(12px, 0.4vw + 11.5px, 13.5px); }
+body { margin: 0; background: radial-gradient(circle at 20% 0%, #1d1840, #07080d 55%) fixed, #07080d; color: var(--ink); font: 1rem/1.6 Inter, system-ui, sans-serif; overflow-x: hidden; }
 h1, h2, h3, h4, p, ul { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button, select { font: inherit; }
 
 .toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px max(16px, calc((100% - 900px) / 2)); background: rgba(7,8,13,.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
-.tbtn { padding: 9px 16px; border-radius: 11px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tbtn { padding: clamp(6px, 1vw, 9px) clamp(10px, 1.6vw, 16px); border-radius: 11px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; font-size: clamp(12px, 1.3vw, 14px); }
 .tbtn:hover { border-color: #8b6cff; }
 .tbtn.primary { background: linear-gradient(120deg, #a78bfa, #60a5fa, #22d3ee); border: 0; }
 .controls { display: flex; gap: 10px; align-items: center; }
@@ -124,6 +125,34 @@ button, select { font: inherit; }
   .modern .main { padding: 24px 20px; }
   .ats { padding: 26px 20px; }
   .ats .group { display: block; }
+}
+
+@media screen and (max-width: 520px) {
+  body { font-size: 12.5px; }
+  .toolbar { padding: 10px 12px; gap: 8px; }
+  .tbtn { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+  .select { height: 36px; padding-left: 9px; }
+  .select > span { display: none; }
+  .select select { font-size: 12.5px; }
+  .seg button { padding: 5px 9px; font-size: 12px; }
+  .page { margin: 12px 8px 24px; border-radius: 14px; }
+  .modern .head { padding: 20px 14px; gap: 12px; }
+  .photo { width: 88px; height: 88px; border-radius: 20px; }
+  .modern h1 { font-size: 25px; }
+  .modern .role { font-size: 14px; }
+  .contact { font-size: 10.5px; gap: 5px; margin-top: 10px; }
+  .modern .contact li { padding: 3px 8px; }
+  .modern .main, .modern .side { padding: 18px 14px; }
+  .modern section + section { margin-top: 18px; }
+  .modern h2 { font-size: 11.5px; margin-bottom: 9px; }
+  .modern h3 { font-size: 14px; }
+  .modern .proj h3 { font-size: 13px; }
+  .proj p { font-size: 11.5px; }
+  .when, .proj a, .jrole small { font-size: 11px; }
+  .modern .strengths span { font-size: 10.5px; padding: 3px 9px; }
+  .ats { padding: 18px 14px; font-size: 12px; }
+  .ats h1 { font-size: 22px; }
+  .ats h4 { font-size: 12px; }
 }
 
 @media print {
