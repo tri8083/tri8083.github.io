@@ -146,6 +146,11 @@
   const toggleMenu = (open) => { links.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
   burger.addEventListener('click', () => toggleMenu(!links.classList.contains('open')));
   links.addEventListener('click', (e) => { if (e.target.closest('a')) toggleMenu(false); });
+  const cvMenu = $('#cvMenu'), cvToggle = $('#cvToggle'), cvList = $('#cvList');
+  cvList.innerHTML = '<small>Choose a resume</small>' + window.RESUMES.map((r) => `<a href="resume.html?role=${r.id}">${esc(r.label)}</a>`).join('');
+  const setCv = (open) => { cvList.hidden = !open; cvToggle.setAttribute('aria-expanded', open); };
+  cvToggle.addEventListener('click', () => setCv(cvList.hidden));
+  document.addEventListener('click', (e) => { if (!cvMenu.contains(e.target)) setCv(false); });
   const sections = $$('.nav-links a[href^="#"]').map((a) => [a, $(a.getAttribute('href'))]);
   const toTop = $('#toTop');
   const onScroll = () => {
@@ -299,5 +304,5 @@
   $('#chatClose').addEventListener('click', () => setChat(false));
   $('#hintClose').addEventListener('click', () => (hint.hidden = true));
   setTimeout(() => (hint.hidden = true), 10000);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!panel.hidden) setChat(false); toggleMenu(false); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!panel.hidden) setChat(false); toggleMenu(false); setCv(false); } });
 })();

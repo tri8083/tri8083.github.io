@@ -58,7 +58,10 @@
         <a href="#contact">Contact</a>
         <a href="resume.html" class="mobile-only">Resume</a>
       </nav>
-      <a href="resume.html" class="btn btn-ghost btn-sm nav-cta">Resume</a>
+      <div class="cv-menu nav-cta" id="cvMenu">
+        <button type="button" class="btn btn-ghost btn-sm" id="cvToggle" aria-expanded="false" aria-controls="cvList">Resume <span aria-hidden="true">▾</span></button>
+        <div class="cv-list" id="cvList" hidden></div>
+      </div>
       <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
@@ -334,6 +337,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/resumes.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
